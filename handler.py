@@ -19,6 +19,48 @@ def handle(message: dict, asker: dict) -> dict:
     """
     Handle a message from the chat interface or CLI.
     
+    except GeminiAPIError as e:
+        # Gemini call failed after retries
+        logger.error(f"Gemini API error: {e}")
+        return {
+            "reply": "I apologize, but I'm having trouble connecting right now. Please try again in a moment.",
+            "steps": [
+                {
+                    "kind": "ai",
+                    "title": "AI call failed after 3 retries",
+                    "detail": "Connection issue"
+                }
+            ],
+            "usage": {
+                "ai_calls": 1,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "seconds": 0
+            }
+        }
+
+    except Exception as e:
+        # Unexpected error
+        logger.error(f"Unexpected error in handler: {e}", exc_info=True)
+        return {
+            "reply": "I encountered an unexpected issue. Please try again.",
+            "steps": [
+                {
+                    "kind": "check",
+                    "title": "Internal error",
+                    "detail": "Unexpected issue occurred"
+                }
+            ],
+            "usage": {
+                "ai_calls": 1,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "seconds": 0
+            }
+        }
+
     Args:
         message: dict with keys:
             - text: The user's message text
