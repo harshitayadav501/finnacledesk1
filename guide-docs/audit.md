@@ -97,3 +97,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "(proceeding to Finish stage)"
 **Done:** Module 4 complete - decide_claim() implemented in claim_rules.py
 **Decision:** Deliverable: pure Python function with three financial rules (meal limit, deadline, duplicates), efficient duplicate detection via set lookup, type-safe date comparison, conservative approval logic sending unclear cases to manager review
+
+## Commit, 2026-12-06T16:23:59Z
+**Student said:** "Module 4: deciding a claim in code"
+**Done:** Committed with message "Module 4: deciding a claim in code" — 7 files changed, 361 insertions, 1 deletion; working tree clean
+**Decision:** Module 4 complete and committed
