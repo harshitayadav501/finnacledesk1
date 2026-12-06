@@ -86,4 +86,16 @@ Q7.answer:
 I added token tracking to record input, output and total token usage across AI calls. The agent also records its execution steps and tool results. I have not yet verified the exact monetary cost or actual response latency, so I would use the recorded run data for those figures.
 
 Q8.answer: 
-I built Module 3B by adding `guard.py` for privacy checks and `agent.py` for managing the AI and MCP tool workflow. I used LangGraph to connect the model and tool steps, added a four-AI-call limit, and created an extra test in `tests/test_module3b_limit.py` to check that a tool is not executed after the fourth AI call. The main Module 3B tests passed **12 tests**, and the additional call-limit test passed **1 test**.
+I built Module 3B by adding `guard.py` for privacy checks and `agent.py` for managing the AI and MCP tool workflow. I used LangGraph to connect the model and tool steps, added a four-AI-call limit, and created an extra test in `tests/test_module3b_limit.py` to check that a tool is not executed after the fourth AI call. The main Module 3B tests passed 12 tests, and the additional call-limit test passed 1 test.
+
+Module 4
+
+Q3 answer:I built decide_claim() in claim_rules.py to ensure the AI does not make financial approval decisions. Python checks FIN-001 (meal limit), FIN-003 (30-day deadline), and FIN-008 (duplicate claims). If a claim is unclear or the employee's grade is unknown, it goes to manager review instead of automatic approval.
+ 
+
+Q6 answer: In Module 4, I used a Python set of (vendor, date) pairs to detect duplicate expense claims. Vendor names are normalized before comparison, and set lookup makes duplicate checking efficient, approximately O(1) on average. The duplicate check also takes priority over the deadline check.
+
+Q7 answer:In Module 4, decide_claim() uses plain Python code, so the three financial rule checks do not require additional AI calls or API tokens. The Module 4 test suite completed with 11 tests passed, and the full test suite passed 43 tests. The actual cost and response time should be measured from the AI calls in earlier modules, not assumed from these tests.
+
+
+Q8 answer:In Module 4, I implemented decide_claim() in claim_rules.py to check meal limits, claim deadlines, and duplicate claims. I used Kiro to plan and implement the changes, reviewed the requirements and execution plan, and verified the result with 43 passing tests and 8/8 checks passing. I committed the work and pushed the module-4 Git tag to GitHub.
