@@ -49,3 +49,14 @@ For each question, write two or three sentences in your own words, with one real
 7. Cost and latency: My Module 1 test returned 82 total tokens and took 5.64 seconds. Module 2's handbook search took 1.17 seconds in one logged request; I have not verified the monetary cost.
 
 8. What I built: I implemented Gemini integration in Module 1 and handbook search in Module 2, including rule splitting, retrieval and rule-ID validation. My local Git tag module-1 marks the first module; I still need to verify the Module 2 commit and tag.
+
+
+06/12/2026
+
+Q1 answer: My project uses a FastAPI server and a chat interface to handle employee requests. The `handle()` function manages the request and connects it to the AI model and available tools. In Module 1, I added Gemini integration, and in Module 2, I added handbook search so the AI can answer questions using company rules. Each part has a separate responsibility, which makes the project easier to manage and maintain.
+
+Q3 answer: In Module 3A, I built the `get_my_expense_claims` tool, which allows an employee to see only their own expense claims. The tool does not accept an employee ID as input from the AI model. Instead, it gets the employee's identity from the request metadata using `asker_id`. This prevents the model from requesting another employee's private claims. The tool also checks that the employee identity is available before returning any data.
+
+Q5 answerr: In my project, I pass the user's message to Gemini along with a separate system instruction that guides its response. The Gemini API key is stored in the `.env` file and accessed through the `GEMINI_API_KEY` environment variable instead of being written directly in the code. Employee identity is taken from request metadata, not from the user's message, which helps prevent users from pretending to be someone else.
+
+Q8 answer: I built FinnacleDesk step by step, module by module. I worked with Kiro using requirements, execution plans, code reviews, and testing checkpoints, and I documented the progress in the `guide-history` notes. For example, in Module 3A, I built the `get_my_expense_claims` tool, and I rejected Kiro's suggestion to sort claims by `submitted_on` because the requirement was to sort them by `expense_date`. I can show my Git tags and test results as evidence of the completed work.
