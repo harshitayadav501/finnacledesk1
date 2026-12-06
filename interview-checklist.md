@@ -60,3 +60,30 @@ Q3 answer: In Module 3A, I built the `get_my_expense_claims` tool, which allows 
 Q5 answerr: In my project, I pass the user's message to Gemini along with a separate system instruction that guides its response. The Gemini API key is stored in the `.env` file and accessed through the `GEMINI_API_KEY` environment variable instead of being written directly in the code. Employee identity is taken from request metadata, not from the user's message, which helps prevent users from pretending to be someone else.
 
 Q8 answer: I built FinnacleDesk step by step, module by module. I worked with Kiro using requirements, execution plans, code reviews, and testing checkpoints, and I documented the progress in the `guide-history` notes. For example, in Module 3A, I built the `get_my_expense_claims` tool, and I rejected Kiro's suggestion to sort claims by `submitted_on` because the requirement was to sort them by `expense_date`. I can show my Git tags and test results as evidence of the completed work.
+ 
+
+
+ Module 3B
+Q1. answer: 
+In Module 3B, I added a privacy guard and a LangGraph-based agent to the existing application. `handler.py` first checks the request using `guard.py`. If the request is allowed, it passes it to `agent.py`, which handles AI responses and MCP tool calls.
+
+Q2.answer: 
+The guard checks whether the message contains an employee ID. It allows the request if no other employee's ID is mentioned. The agent then uses the available MCP tools to retrieve handbook information or expense claims and uses the results to prepare the response.
+
+Q3.answer:
+I implemented the privacy check in `guard.py` using a regular expression to identify employee IDs such as E012 or e017. It compares the detected ID with the authenticated user's ID. If they are different, the request is refused before reaching the AI or any tool.
+
+Q4.answer:
+Module 3B uses the existing `call_model()` helper, so the Gemini API handling remains unchanged. I also added a limit of four AI calls per request. If the fourth call still requests a tool instead of giving a final answer, the tool is not executed and a fallback response is used.
+
+Q5.answer: 
+The agent sends the conversation and available tool definitions to `call_model()`. The authenticated `asker_id` is kept separately in the agent state and passed during tool execution. This makes sure the employee identity comes from the authenticated request, not from the model's response.
+
+Q6.answer:  
+I used LangGraph's `StateGraph` with two main nodes: `model_step` and `tool_step`. The state stores the conversation, employee ID, AI call count, reply, execution steps, token usage and tool results. Conditional routing decides whether the agent should call a tool or finish the request.
+
+Q7.answer:
+I added token tracking to record input, output and total token usage across AI calls. The agent also records its execution steps and tool results. I have not yet verified the exact monetary cost or actual response latency, so I would use the recorded run data for those figures.
+
+Q8.answer: 
+I built Module 3B by adding `guard.py` for privacy checks and `agent.py` for managing the AI and MCP tool workflow. I used LangGraph to connect the model and tool steps, added a four-AI-call limit, and created an extra test in `tests/test_module3b_limit.py` to check that a tool is not executed after the fourth AI call. The main Module 3B tests passed **12 tests**, and the additional call-limit test passed **1 test**.
