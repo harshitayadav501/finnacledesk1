@@ -99,3 +99,14 @@ Q7 answer:In Module 4, decide_claim() uses plain Python code, so the three finan
 
 
 Q8 answer:In Module 4, I implemented decide_claim() in claim_rules.py to check meal limits, claim deadlines, and duplicate claims. I used Kiro to plan and implement the changes, reviewed the requirements and execution plan, and verified the result with 43 passing tests and 8/8 checks passing. I committed the work and pushed the module-4 Git tag to GitHub.
+
+
+7/12/2026
+
+Module 5 
+
+Q3 answer:In Module 5, a claim cannot be approved or rejected through an invalid or tampered approval link. I implemented this in links.py using HMAC-SHA256 signatures and strict token validation. The manager's decision is recorded only if the claim is still in manager_review status, so a second click cannot change the first decision. All 9 Module 5 tests passed.
+
+Q6 answer: In Module 5, I used a state-machine approach for the claim lifecycle and an atomic conditional SQL UPDATE in links.py. The UPDATE changes a claim only when its current status is manager_review, ensuring that the first manager decision wins. I also used HMAC-SHA256 and hmac.compare_digest() to verify approval-link signatures securely
+
+Q8 answer: I built the manager approval system in `links.py`. I implemented secure approval links, token validation, and a check to ensure the first manager decision is final. I tested my work, and all 59 project tests passed. I used Kiro to guide development, maintained the project documentation, and saved my progress through Git commits.
