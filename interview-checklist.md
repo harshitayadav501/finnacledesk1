@@ -110,3 +110,13 @@ Q3 answer:In Module 5, a claim cannot be approved or rejected through an invalid
 Q6 answer: In Module 5, I used a state-machine approach for the claim lifecycle and an atomic conditional SQL UPDATE in links.py. The UPDATE changes a claim only when its current status is manager_review, ensuring that the first manager decision wins. I also used HMAC-SHA256 and hmac.compare_digest() to verify approval-link signatures securely
 
 Q8 answer: I built the manager approval system in `links.py`. I implemented secure approval links, token validation, and a check to ensure the first manager decision is final. I tested my work, and all 59 project tests passed. I used Kiro to guide development, maintained the project documentation, and saved my progress through Git commits.
+
+
+Module 6:
+
+Q2 answer: I used evaluations to check whether the AI gives accurate answers based on the company handbook. I also checked that the AI does not include rule IDs that were not returned by the search. 
+
+Q7 answer:I checked the AI's response time, token usage and cost through the evaluation report. This helped me understand how much each response uses and how long it takes. 
+
+Q8 answer:Across the modules, I gradually built FinnacleDesk by adding Gemini integration, handbook search, expense-claim tools, security checks, claim decisions and manager approvals. In Module 6, I worked on evaluating the system to check its performance and reliability. I used Kiro to help with development, tested my changes and tracked my progress using Git.
+
