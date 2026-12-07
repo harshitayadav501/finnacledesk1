@@ -242,3 +242,13 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 ## Finish, 2026-12-07T10:44:38Z
 **Done:** Module 5 complete. Implemented four functions in `links.py`: `sign()` computes HMAC-SHA256 signatures, `make_token()` creates signed tokens, `check_token()` validates form, signature (using `hmac.compare_digest()`), and expiry, and `record_decision()` runs one guarded UPDATE to enforce "first click wins". All tests pass (9 module tests, 59 total), terminal commands work, and check.py passes all lines.
 **Decision:** Ready to stage and commit.
+
+## Finish approved, 2026-12-07T10:53:20Z
+**Student said:** "approved and continue"
+**Done:** Finish checklist verified. Key check found nothing, approval.key is in .gitignore, audit.md is complete with exact quotes and real timestamps. Seven files staged.
+**Decision:** Waiting for commit message.
+
+## Finish checklist verified, 2026-12-07T10:57:43Z
+**Student said:** "Approve and continue."
+**Done:** All four Finish checklist items verified with PASS: key check found nothing, approval.key in .gitignore, audit.md complete with exact quotes, all timestamps from date -u.
+**Decision:** Ready to commit with student's message.
