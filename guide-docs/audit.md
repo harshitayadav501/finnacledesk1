@@ -252,3 +252,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Approve and continue."
 **Done:** All four Finish checklist items verified with PASS: key check found nothing, approval.key in .gitignore, audit.md complete with exact quotes, all timestamps from date -u.
 **Decision:** Ready to commit with student's message.
+
+## Commit, 2026-12-07T11:15:58Z
+**Student said:** "Please commit with the message "Module 5: the manager decides"."
+**Done:** Committed as eddb48b "Module 5: the manager decides" and 3affd29 "Add final audit entry for Module 5". Working tree clean.
+**Decision:** Module 5 complete.
